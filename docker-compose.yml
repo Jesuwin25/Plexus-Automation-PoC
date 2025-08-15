@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  db:
+    image: ankane/pgvector:latest   # Postgres + pgvector preinstalled
+    container_name: meetrepo-db
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: meetrepo
+    ports:
+      - "15432:5432"   # change left side if 5432 is busy on your PC, e.g. "15432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d meetrepo"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
