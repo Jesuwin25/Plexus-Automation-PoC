@@ -385,15 +385,3 @@ docker compose down -v
 ```
 
 ---
-
-## 10) Next steps (nice-to-haves)
-
-* Attach Drive `webViewLink` to citations in UI.
-* Add per-organiser filters in UI (`account_email`).
-* Swap to local embeddings (e.g., `bge-small`) if you want offline mode.
-* Auth for the UI (Streamlit secrets / SSO).
-* Export answers + citations to a Slack channel.
-
----
-
-That's it. With this README you can bring up the DB, run the API + UI, connect n8n for two organiser folders, and test end-to-end.
